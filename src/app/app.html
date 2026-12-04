@@ -1,0 +1,186 @@
+<main class="signal-app">
+  <h1>Angular Signals Practice</h1>
+  <p class="intro">Signals are reactive values that automatically notify Angular when their value changes.</p>
+
+  <section class="card">
+    <h2>Before vs After Signals</h2>
+    <div class="comparison">
+      <div>
+        <h3>Before Signal</h3>
+        <p>Uses a regular property and console logging.</p>
+        <div class="counter">
+          <button type="button" (click)="decrement()">-</button>
+          <strong>{{ value }}</strong>
+          <button type="button" (click)="increment()">+</button>
+        </div>
+      </div>
+
+      <div>
+        <h3>Using a Signal</h3>
+        <p>Uses <code>signal()</code> and <code>update()</code>.</p>
+        <div class="counter">
+          <button type="button" (click)="decrementSignal()">-</button>
+          <strong>{{ Data() }}</strong>
+          <button type="button" (click)="incrementSignal()">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Basic Signal and Computed Values</h2>
+    <p><code>basicSignalExample()</code> demonstrates <code>set()</code>, <code>update()</code>, and reading a signal.</p>
+    <p><code>computedExample()</code> recalculates derived values when <code>count</code> changes.</p>
+
+    <div class="counter">
+      <button type="button" (click)="count.update(value => value - 1)">-</button>
+      <strong>{{ count() }}</strong>
+      <button type="button" (click)="count.update(value => value + 1)">+</button>
+    </div>
+
+    <p>Double: <strong>{{ doubleCount() }}</strong> | Triple: <strong>{{ tripleCount() }}</strong></p>
+    <button type="button" (click)="basicSignalExample()">Run basic signal example</button>
+    <button type="button" (click)="computedExample()">Run computed example</button>
+  </section>
+
+  <section class="card">
+    <h2>Search and Missing Names</h2>
+    <p><code>filteredEmployees()</code> filters employees by name. <code>employeesWithoutName()</code> finds names that are missing or empty.</p>
+
+    <label>
+      Search employee
+      <input type="text" [value]="searchText()" (input)="searchText.set($any($event.target).value)">
+    </label>
+
+    <ul>
+      @for (employee of filteredEmployees(); track employee.id) {
+        <li>{{ employee.name || 'Unknown' }} — {{ employee.department || 'Unassigned' }}</li>
+      } @empty {
+        <li>No matching employees</li>
+      }
+    </ul>
+
+    <button type="button" (click)="searchExample()">Run search example</button>
+    <button type="button" (click)="missingNameExample()">List employees without names</button>
+  </section>
+
+  <section class="card">
+    <h2>Salary and Department Filters</h2>
+    <p><code>highSalaryEmployees()</code> compares nullable salaries. <code>departmentEmployees()</code> filters by department.</p>
+
+    <label>
+      Minimum salary
+      <input type="number" [value]="minSalary()" (input)="minSalary.set(+$any($event.target).value)">
+    </label>
+
+    <label>
+      Department
+      <select [value]="selectedDepartment()" (change)="selectedDepartment.set($any($event.target).value)">
+        <option>IT</option>
+        <option>HR</option>
+        <option>Finance</option>
+      </select>
+    </label>
+
+    <p>Salary results: {{ highSalaryEmployees().length }} employee(s)</p>
+    <p>Department results: {{ departmentEmployees().length }} employee(s)</p>
+
+    <button type="button" (click)="salaryFilterExample()">Run salary example</button>
+    <button type="button" (click)="departmentExample()">Run department example</button>
+  </section>
+
+  <section class="card">
+    <h2>Multiple Filters and Sorting</h2>
+    <p><code>multiFilteredEmployees()</code> combines search and department conditions. <code>sortedEmployees()</code> sorts a copied employee array.</p>
+
+    <label>
+      Sort salary
+      <select [value]="sortOrder()" (change)="sortOrder.set($any($event.target).value)">
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+      </select>
+    </label>
+
+    <p>Multiple condition matches: {{ multiFilteredEmployees().length }}</p>
+
+    <button type="button" (click)="multipleConditionExample()">Run multiple condition example</button>
+    <button type="button" (click)="sortExample()">Run sort example</button>
+  </section>
+
+  <section class="card">
+    <h2>Salary and Employee Calculations</h2>
+    <p><code>totalSalary()</code> adds salaries, and <code>averageSalary()</code> calculates the average including missing salaries as zero.</p>
+
+    <div class="stats">
+      <div><span>Total salary</span><strong>{{ totalSalary() }}</strong></div>
+      <div><span>Average salary</span><strong>{{ averageSalary() }}</strong></div>
+      <div><span>Employee count</span><strong>{{ employees().length }}</strong></div>
+    </div>
+
+    <button type="button" (click)="totalSalaryExample()">Log total salary</button>
+    <button type="button" (click)="averageSalaryExample()">Log average salary</button>
+  </section>
+
+  <section class="card">
+    <h2>Find, Some, Every, Map, and Count</h2>
+    <p>These examples demonstrate finding an employee, testing collections, transforming names, and grouping departments.</p>
+
+    <label>
+      Selected employee ID
+      <input type="number" [value]="selectedEmployeeId() ?? ''" (input)="selectedEmployeeId.set($any($event.target).value ? +$any($event.target).value : null)">
+    </label>
+
+    <p>
+      Selected employee:
+      <strong>{{ selectedEmployee()?.name || 'Not found' }}</strong>
+    </p>
+
+    <div class="names">
+      @for (name of employeeNames(); track $index) {
+        <span>{{ name }}</span>
+      }
+    </div>
+
+    <button type="button" (click)="findExample()">Run find example</button>
+    <button type="button" (click)="someEveryExample()">Run some/every example</button>
+    <button type="button" (click)="mapExample()">Run map example</button>
+    <button type="button" (click)="departmentCountExample()">Log department count</button>
+  </section>
+
+  <section class="card">
+    <h2>Add, Update, and Delete Employees</h2>
+    <p>Updates use immutable signal operations: spread syntax to add or update an employee, and filter to delete one.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Salary</th><th>Department</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (employee of employees(); track employee.id) {
+            <tr>
+              <td>{{ employee.id }}</td>
+              <td>{{ employee.name || 'Unknown' }}</td>
+              <td>{{ employee.salary ?? 0 }}</td>
+              <td>{{ employee.department || 'Unassigned' }}</td>
+              <td>
+                <button type="button" (click)="updateEmployee(employee.id, (employee.salary ?? 0) + 5000)">+ Salary</button>
+                <button type="button" class="danger" (click)="deleteEmployee(employee.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <button type="button" (click)="addEmployee()">Add Ravi</button>
+  </section>
+
+  <section class="card effect-card">
+    <h2>Effect and Run All</h2>
+    <p><code>effect()</code> runs whenever a signal it reads changes. Open the browser console to see its output.</p>
+    <p><code>runAllExamples()</code> executes the examples and logs the results to the browser console.</p>
+
+    <button type="button" class="primary" (click)="runAllExamples()">Run All Examples</button>
+  </section>
+</main>
